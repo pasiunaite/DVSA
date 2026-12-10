@@ -1,4 +1,3 @@
-import {API} from 'aws-amplify';
 const backendStackOutputs = require('../be-stack.json');
 // export function callApi(opts) {
 //     return (API.post("ApiGateway", "/order", {body: opts}))

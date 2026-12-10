@@ -1,6 +1,5 @@
 import React from 'react';
 import {Container, Icon} from 'semantic-ui-react';
-import {API} from 'aws-amplify';
 
 const Footer = () => (
     <footer className='footer-bg'>
