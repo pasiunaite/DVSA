@@ -79,7 +79,7 @@ def lambda_handler(event, context):
             item_id = obj["itemId"]
             qty = int(obj["quantity"])
             try:
-                res = cur.execute("SELECT itemId, price, quantity FROM inventory WHERE itemId = " + item_id + ";")
+                res = cur.execute("SELECT itemId, price, quantity FROM inventory WHERE itemId = ?;", (item_id,))
                 if res is not None:
                     item_id, price, quantity = res.fetchone()
                     print(f"Found item: {item_id}. Price: {price}, Quantity: {quantity}.")

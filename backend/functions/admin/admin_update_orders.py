@@ -5,7 +5,6 @@ import uuid
 import time
 import base64
 import decimal
-import jsonpickle
 
 
 dynamodb = boto3.resource('dynamodb')
@@ -48,7 +47,7 @@ def deleteItem(orderId, user):
 def getItem(orderId, user):
     key = {"orderId": orderId}
     response = table.get_item(Key=key)
-    unpickled = jsonpickle.decode(json.dumps(response["Item"], cls=DecimalEncoder))
+    unpickled = json.loads(json.dumps(response["Item"], cls=DecimalEncoder))
     return {"status": "ok", "msg": unpickled}
 
 

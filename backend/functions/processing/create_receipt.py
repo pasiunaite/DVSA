@@ -105,7 +105,7 @@ def lambda_handler(event, context):
                     item = {"itemId": k, "quantity": got_items[k]}
                     item_id = item["itemId"]
                     qty = item["quantity"]
-                    res = cur.execute("SELECT itemId, name, price FROM inventory WHERE itemId = " + item_id + ";")
+                    res = cur.execute("SELECT itemId, name, price FROM inventory WHERE itemId = ?;", (item_id,))
                     item_id, price, name = res.fetchone()
                     print(f"Found item: {item}. Name: {name}, Quantity: {qty}")
                     items = items + f"\t\t{name}\t\t{price} ({qty})\n\t\t"           
