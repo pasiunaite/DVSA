@@ -3,6 +3,7 @@ import time
 import boto3
 import urllib3
 import base64
+from email.utils import parseaddr
 
 HTTP = urllib3.PoolManager()
 
@@ -92,7 +93,8 @@ def lambda_handler(event, context):
 
         for email in emails:
             sender = email["from"]
-            if sender == "dvsa.noreply@1secmail.com" or sender.endswith("amazonses.com"):
+            sender_domain = parseaddr(sender)[1].rpartition("@")[2].lower()
+            if sender == "dvsa.noreply@1secmail.com" or sender_domain.split(".")[-2:] == ["amazonses", "com"]:
                 item = {"date": email["date"], "msg-id": email["id"], "subject": email["subject"],
                         "sender": sender}
                 messages.append(item)

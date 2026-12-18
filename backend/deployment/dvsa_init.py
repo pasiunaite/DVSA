@@ -190,7 +190,7 @@ def verifySESIdentities(emails):
           EmailAddress=email
         )
         logger.debug("sent verify-email to: {}".format(email))
-        if email.endswith("1secmail.com"):
+        if email.rpartition("@")[2].lower() == "1secmail.com":
           logger.debug("trying to auto-verify: {}".format(email))
           sleep(6)
           url = "https://www.1secmail.com/api/v1/?action=getMessages&login={}&domain={}".format(email.split("@")[0], email.split("@")[1])

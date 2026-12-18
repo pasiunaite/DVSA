@@ -1,4 +1,5 @@
-import os
+import shlex
+import subprocess
 import boto3
 from hashlib import md5
 import argparse
@@ -21,25 +22,25 @@ def main():
   session = boto3.session.Session(profile_name=args.profile, region_name=args.region)
   
   print("[-] Validating template... ")
-  cmd = f"sam validate --template {args.template} --lint"
-  print(f"Running command:\n\t. {cmd}")
-  os.system(cmd)
+  cmd = ["sam", "validate", "--template", args.template, "--lint"]
+  print(f"Running command:\n\t. {shlex.join(cmd)}")
+  subprocess.run(cmd)
 
   print("[-] Building backend... ")
-  cmd = f"sam build --template {args.template} --parallel"
-  cmd = cmd + " --debug" if args.verbose else cmd
-  print(f"Running command:\n\t. {cmd}")
-  os.system(cmd)
+  cmd = ["sam", "build", "--template", args.template, "--parallel"]
+  cmd = cmd + ["--debug"] if args.verbose else cmd
+  print(f"Running command:\n\t. {shlex.join(cmd)}")
+  subprocess.run(cmd)
 
   # package template into sam yaml file
   print("[-] Creating a new template with the new code... ")
-  cmd = f"sam package --output-template-file {args.output_file}"
-  cmd = cmd + " --resolve-s3" if args.s3_repo is None else cmd + f" --s3-repo {args.s3_repo}"
-  cmd = cmd + f" --profile {session.profile_name} --region {session.region_name}"
-  cmd = cmd + " --debug" if args.verbose else cmd
-  cmd = cmd + " --force-upload" if args.force_upload else cmd
-  print(f"Running command:\n\t. {cmd}")
-  os.system(cmd)
+  cmd = ["sam", "package", "--output-template-file", args.output_file]
+  cmd = cmd + ["--resolve-s3"] if args.s3_repo is None else cmd + ["--s3-repo", args.s3_repo]
+  cmd = cmd + ["--profile", str(session.profile_name), "--region", str(session.region_name)]
+  cmd = cmd + ["--debug"] if args.verbose else cmd
+  cmd = cmd + ["--force-upload"] if args.force_upload else cmd
+  print(f"Running command:\n\t. {shlex.join(cmd)}")
+  subprocess.run(cmd)
 
   print("\t\t\t\t******************************\n")
   print("Your packaged template was created successfully!!")
